@@ -1,0 +1,16 @@
+name: ShellSpec Test PR Review
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+
+jobs:
+  shellspec-test-pr:
+    if: github.event.review.state == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellspec test
+        run: |
+          make scripts-test
