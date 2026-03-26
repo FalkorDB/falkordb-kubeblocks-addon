@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - name: extend readme
         id: extend_readme
         run: |
@@ -35,7 +35,7 @@ jobs:
           echo file_changes=$FILE_CHANGES >> $GITHUB_OUTPUT
 
       - name: Push changes
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@4cc74773234f74829a8c21bc4d69dd4be9cfa599 # master
         if: ${{ steps.extend_readme.outputs.file_changes }}
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

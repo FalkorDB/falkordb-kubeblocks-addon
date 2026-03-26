@@ -42,16 +42,16 @@ jobs:
       contents: write
     steps:
       - name: Install Helm
-        uses: azure/setup-helm@v3
+        uses: azure/setup-helm@5119fcb9089d432beecbf79bb2c7915207344b78 # v3
         with:
           version: ${{ env.HELM_VERSION }}
 
       - name: Install yq
-        uses: Makepad-fr/setup-yq-action@main
+        uses: Makepad-fr/setup-yq-action@42a24757dbd77c19d520e1deb6b0ad84e635ba12 # main
         with:
           version: '4.44.3'
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - name: Generate Files
         id: generate
         run: |
@@ -67,7 +67,7 @@ jobs:
           echo file_changes=$FILE_CHANGES >> $GITHUB_OUTPUT
 
       - name: Push changes
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@4cc74773234f74829a8c21bc4d69dd4be9cfa599 # master
         if: ${{ steps.generate.outputs.file_changes }}
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

@@ -16,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout kubeblocks-addons Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
 
       - name: Checkout block-index Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           repository: apecloud/block-index
           path: ./block-index
@@ -50,7 +50,7 @@ jobs:
           fi
 
       - name: Push addons cr changes to block-index
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@4cc74773234f74829a8c21bc4d69dd4be9cfa599 # master
         if: ${{ steps.check-addons-cr.outputs.file_changes }}
         with:
           directory: ./block-index
