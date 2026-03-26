@@ -16,14 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Cancel Previous Runs
-        uses: styfle/cancel-workflow-action@0.11.0
+        uses: styfle/cancel-workflow-action@b173b6ec0100793626c2d9e6b90435061f4fc3e5 # 0.11.0
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
           all_but_latest: true
           access_token: ${{ env.GITHUB_TOKEN }}
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           fetch-depth: 0
           repository: ${{ github.event.pull_request.head.repo.full_name }}
@@ -59,7 +59,7 @@ jobs:
           echo shell_file_path=$SHELL_FILE_PATH >> $GITHUB_OUTPUT
 
       - name: Check scripts with Shellcheck
-        uses: essentialkaos/shellcheck-action@v1
+        uses: essentialkaos/shellcheck-action@688a414d93c89b0cac2dc01bdea5ed1b1323a999 # v1
         if: ${{ steps.get_file_path.outputs.shell_file_path }}
         with:
           files: ${{ steps.get_file_path.outputs.shell_file_path }}
